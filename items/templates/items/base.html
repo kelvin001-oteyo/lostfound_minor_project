@@ -1,0 +1,34 @@
+
+
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Lost & Found{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <h1><a href="{% url 'items:home' %}">Lost & Found</a></h1>
+    <nav>
+      <a href="{% url 'items:lost_list' %}">Lost</a> |
+      <a href="{% url 'items:found_list' %}">Found</a> |
+      <a href="{% url 'items:lost_create' %}">Report Lost</a> |
+      <a href="{% url 'items:found_create' %}">Report Found</a> |
+      <a href="/admin/">Admin</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <hr>
+    <small>&copy; {{ now.year }} Your School / Community</small>
+  </footer>
+</body>
+</html>

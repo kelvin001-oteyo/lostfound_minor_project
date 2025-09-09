@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ lost_item.name }}{% endblock %}
+{% block content %}
+<article>
+  <h2>{{ lost_item.name }}</h2>
+  <p><strong>Description:</strong> {{ lost_item.description|linebreaks }}</p>
+  <p><strong>Location:</strong> {{ lost_item.location }}</p>
+  <p><strong>Date:</strong> {{ lost_item.date }}</p>
+  <p><strong>Contact:</strong> {{ lost_item.contact }}</p>
+  <p><a href="{% url 'items:lost_list' %}">&laquo; Back to lost items</a></p>
+</article>
+{% endblock %}
